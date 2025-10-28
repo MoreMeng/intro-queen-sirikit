@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>พระบรมราชินี - Queen Sirikit</title>
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .content {
+            text-align: center;
+            color: white;
+            max-width: 800px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        #modal {
+            left: 0;
+            top: 0;
+            position: fixed;
+            z-index: 9998;
+            display: none;
+            height: 100%;
+            width: 100%;
+            cursor: pointer;
+            background: rgb(45, 45, 45);
+            background: linear-gradient(189deg, rgba(30, 30, 30, 1) 0%, rgba(60, 60, 60, 1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #modal.show {
+            display: block;
+            opacity: 1;
+        }
+
+        #popup {
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 0;
+        }
+
+        .intro-img {
+            width: 85vw;
+            height: auto;
+            max-height: 90vh;
+            object-fit: contain;
+            margin: auto;
+            -webkit-box-shadow: 12px -15px 99px -18px rgba(0, 0, 0, 0.75);
+            -moz-box-shadow: 12px -15px 99px -18px rgba(0, 0, 0, 0.75);
+            box-shadow: 12px -15px 99px -18px rgba(0, 0, 0, 0.75);
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 768px) {
+            .intro-img {
+                width: 88vw;
+                max-height: 90vh;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (min-width: 320px) and (max-width: 480px) {
+            .intro-img {
+                width: 90vw;
+                max-height: 90vh;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+        }
+
+        .close-hint {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            z-index: 10000;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1>หน้าหลักเว็บไซต์</h1>
+    </div>
+
+    <div id="modal">
+        <div id="popup" class="col-12">
+            <img src="images/queen-sirikit-2025.jpg" alt="Queen Sirikit 2025" class="center-block intro-img">
+        </div>
+        <div class="close-hint">คลิกเพื่อปิด</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('modal');
+            const popup = document.getElementById('popup');
+            const SESSION_KEY = 'modalShown';
+
+            // Check if modal has been shown in this session
+            const modalShown = sessionStorage.getItem(SESSION_KEY);
+
+            if (!modalShown && modal && popup) {
+                // Show modal with fade in effect
+                setTimeout(() => {
+                    modal.classList.add('show');
+                }, 100);
+
+                // Hide modal and popup on click
+                const closeModal = () => {
+                    modal.classList.remove('show');
+
+                    // Wait for fade out animation to complete
+                    setTimeout(() => {
+                        modal.style.display = 'none';
+                        popup.style.display = 'none';
+                    }, 300);
+
+                    // Save to session storage
+                    sessionStorage.setItem(SESSION_KEY, 'true');
+                };
+
+                // Click anywhere to close
+                modal.addEventListener('click', closeModal, { once: true });
+
+                // Also support ESC key to close
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && modal.classList.contains('show')) {
+                        closeModal();
+                    }
+                }, { once: true });
+            }
+        });
+    </script>
+</body>
+</html>
